@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-orbitron: 'Orbitron', 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Theme 2: Futuristic Light Blue */
+    --bg-canvas: #f2f8ff;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #e8f2fe;
+    --bg-glass: rgba(255, 255, 255, 0.84);
+    --border-subtle: rgba(10, 37, 64, 0.12);
+    --border-accent: rgba(0, 114, 214, 0.35);
+    --text-primary: #07192f;
+    --text-secondary: #3b5575;
+    --text-muted: #5c7492;
+    --accent-electric: #0072d6;
+    --accent-cyan: #0099cc;
+    --accent-energy: #00b8e6;
+    --grid-line: rgba(0, 114, 214, 0.08);
+  }
+
+  .dark {
+    /* Theme 1: Deep Space Neon Blue */
+    --bg-canvas: #030712;
+    --bg-surface: #071426;
+    --bg-surface-elevated: #0b1d36;
+    --bg-glass: rgba(7, 20, 38, 0.78);
+    --border-subtle: rgba(145, 167, 197, 0.16);
+    --border-accent: rgba(0, 200, 255, 0.34);
+    --text-primary: #f0f8ff;
+    --text-secondary: #91a7c5;
+    --text-muted: #6f89ab;
+    --accent-electric: #008cff;
+    --accent-cyan: #00c8ff;
+    --accent-energy: #00f0ff;
+    --grid-line: rgba(0, 200, 255, 0.07);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .dark h1, .dark h2, .dark h3 {
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 3.75rem;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-orbitron {
+  font-family: var(--font-orbitron);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle futuristic background coordinate grid */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Holographic glass surface — never placed directly over active WebGL canvas */
+.glass-panel {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Solid translucent panel safe over WebGL surfaces */
+.webgl-safe-panel {
+  background: rgba(7, 20, 38, 0.92);
+  border: 1px solid rgba(0, 200, 255, 0.24);
+}
+
+html:not(.dark) .webgl-safe-panel {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(0, 114, 214, 0.22);
+}
+
+/* Animated energy line */
+@keyframes energyFlow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.energy-line-beam {
+  animation: energyFlow 4.2s linear infinite;
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: slowOrbit 28s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: slowOrbit 36s linear infinite reverse;
+}
+
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave-bar {
+  animation: wavePulse 1.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-accent);
+  border-radius: 999px;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .energy-line-beam,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-wave-bar {
+    animation: none !important;
+  }
+}
+
+/* Print-friendly styling for Digital Resume */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume-root,
+  #printable-resume-root * {
+    visibility: visible;
+  }
+  #printable-resume-root {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #07192f !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

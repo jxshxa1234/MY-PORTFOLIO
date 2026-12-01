@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline — Joshua Wellington</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #030712;
+        color: #f0f8ff;
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 24px;
+      }
+      .card {
+        max-width: 460px;
+        width: 100%;
+        background: #071426;
+        border: 1px solid rgba(0, 200, 255, 0.25);
+        border-radius: 16px;
+        padding: 32px;
+        text-align: center;
+      }
+      h1 { margin: 0 0 12px; font-size: 1.5rem; color: #f0f8ff; }
+      p { margin: 0 0 24px; color: #91a7c5; line-height: 1.6; }
+      button {
+        background: #008cff;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 24px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>You are currently offline</h1>
+      <p>
+        Joshua Wellington's Digital Universe could not reach the network. Reconnect to reload the latest version.
+      </p>
+      <button onclick="window.location.reload()">Try Again</button>
+    </main>
+  </body>
+</html>

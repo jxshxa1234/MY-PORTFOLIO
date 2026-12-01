@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#030712" />
+      <stop offset="100%" stop-color="#071426" />
+    </linearGradient>
+    <linearGradient id="accent" x1="96" y1="96" x2="416" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF" />
+      <stop offset="50%" stop-color="#00C8FF" />
+      <stop offset="100%" stop-color="#008CFF" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="176" stroke="url(#accent)" stroke-width="6" stroke-opacity="0.35" />
+  <ellipse cx="256" cy="256" rx="164" ry="72" transform="rotate(-30 256 256)" stroke="url(#accent)" stroke-width="5" stroke-opacity="0.7" />
+  <ellipse cx="256" cy="256" rx="164" ry="72" transform="rotate(30 256 256)" stroke="url(#accent)" stroke-width="5" stroke-opacity="0.7" />
+  <polygon points="256,128 348,182 348,330 256,384 164,330 164,182" fill="#071426" stroke="url(#accent)" stroke-width="8" />
+  <text x="256" y="280" text-anchor="middle" fill="#F0F8FF" font-family="system-ui, sans-serif" font-weight="800" font-size="96" letter-spacing="4">JW</text>
+</svg>
